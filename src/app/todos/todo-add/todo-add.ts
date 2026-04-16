@@ -1,10 +1,41 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AppState } from '../store/todo.state';
+import { Store } from '@ngrx/store';
+import { crear } from '../store/todo.actions';
+import { Todo } from '../models/todo.model';
 
 @Component({
   selector: 'app-todo-add',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './todo-add.html',
   styleUrl: './todo-add.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TodoAdd { }
+export class TodoAdd implements OnInit{
+
+  public txtInput = new FormControl('',{nonNullable:true, validators:[Validators.required]});
+
+  private store:Store<AppState> = inject(Store);
+
+  ngOnInit(): void {
+
+  }
+
+  agregar(){
+    if(this.txtInput.invalid) return ;
+
+    const value = this.txtInput.value;
+    this.store.dispatch(crear({
+      id: Date.now(),
+      texto: value
+    }));
+    this.limpiarInput();
+  }
+
+  limpiarInput(){
+    this.txtInput.reset();
+  }
+
+}

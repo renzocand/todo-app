@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TodoFooter } from '../todo-footer/todo-footer';
 import { TodoAdd } from "../todo-add/todo-add";
 import { TodoList } from "../todo-list/todo-list";
+import { Store } from '@ngrx/store';
+import { AppState } from '../store/todo.state';
+import { toggleAll } from '../store/todo.actions';
 
 @Component({
   selector: 'app-todo-page',
@@ -10,4 +13,17 @@ import { TodoList } from "../todo-list/todo-list";
   styleUrl: './todo-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TodoPage { }
+export class TodoPage {
+
+  private completado:boolean = false;
+  private store:Store<AppState> = inject(Store);
+
+
+  public toggleAll(){
+    this.completado = !this.completado;
+
+    this.store.dispatch(toggleAll({completado:this.completado}))
+
+  }
+
+ }

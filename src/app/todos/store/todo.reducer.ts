@@ -1,10 +1,22 @@
 import { createReducer, on } from "@ngrx/store";
-import { crear } from "./todo.actions";
-import { Todo } from "../models/todo.model";
+import { crear, desmarcarCompletado, marcarCompletado,actualizarTexto, eliminarUno, toggleAll } from "./todo.actions";
+import {  Todo } from "../models/todo.model";
 
 
 export const initialValue:Todo[] = [];
 
 export const todoReducer = createReducer(initialValue,
-  on(crear, (state, {texto})=> [...state, new Todo(texto)] )
+  on(crear, (state, {id,texto})=> [...state, {id,texto,completado:false}] ),
+  on( marcarCompletado, (state, {id})=>
+    state.map(t=>t.id === id ? {...t,completado:true} : t)
+  ),
+  on(desmarcarCompletado , (state, {id})=>
+    state.map(t=>t.id === id ? {...t,completado:false}: t )
+  ),
+  on(actualizarTexto, (state,{id,texto})=>
+    state.map(t=>t.id===id ? {...t, texto}:t)
+  ),
+  on(eliminarUno, (state,{id})=> state.filter(t=>t.id !== id ) ),
+  on(toggleAll, (state,{completado}) => state.map(t=> ({...t,completado}) ))
+
 )

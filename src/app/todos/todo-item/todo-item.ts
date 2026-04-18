@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Todo } from '../models/todo.model';
 import { Store } from '@ngrx/store';
-import { AppState } from '../store/todo.state';
-import { actualizarTexto, desmarcarCompletado, eliminarUno, marcarCompletado } from '../store/todo.actions';
+import { actualizarTexto, desmarcarCompletado, eliminarUno, marcarCompletado } from '../store/todo/todo.actions';
+import { AppState } from '../store/app.state';
 
 @Component({
   selector: 'app-todo-item',

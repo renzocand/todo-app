@@ -1,6 +1,6 @@
 <ul class="todo-list">
 
-  @for (todo of todos(); track todo.id) {
+  @for (todo of todosVisibles(); track todo.id) {
     <app-todo-item [todo]="todo"></app-todo-item>
   }
 

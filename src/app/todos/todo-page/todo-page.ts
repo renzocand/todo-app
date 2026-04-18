@@ -3,8 +3,8 @@ import { TodoFooter } from '../todo-footer/todo-footer';
 import { TodoAdd } from "../todo-add/todo-add";
 import { TodoList } from "../todo-list/todo-list";
 import { Store } from '@ngrx/store';
-import { AppState } from '../store/todo.state';
-import { toggleAll } from '../store/todo.actions';
+import { toggleAll } from '../store/todo/todo.actions';
+import { AppState } from '../store/app.state';
 
 @Component({
   selector: 'app-todo-page',

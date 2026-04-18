@@ -1,17 +1,19 @@
   <!-- This footer should hidden by default and shown when there are todos -->
   <footer class="footer">
     <!-- This should be `0 items left` by default -->
-    <span class="todo-count"><strong>0</strong> tareas pendientes</span>
+    <span class="todo-count"><strong>{{pendientes()}}</strong>
+    {{pendientes() == 1 ? 'tarea pendiente': 'tareas pendientes' }}
+    </span>
     <!-- Remove this if you don't implement routing -->
     <ul class="filters">
       <li>
-        <a class="selected" href="#/">Todas</a>
+        <a (click)="setFilter('todos')" [class.selected]="filter() === 'todos'">Todas</a>
       </li>
       <li>
-        <a href="#/active">Activas</a>
+        <a (click)="setFilter('pendientes')" [class.selected]="filter() == 'pendientes'">Activas</a>
       </li>
       <li>
-        <a href="#/completed">Completados</a>
+        <a (click)="setFilter('completados')" [class.selected]="filter() == 'completados'">Completados</a>
       </li>
     </ul>
     <!-- Hidden if no completed items are left ↓ -->

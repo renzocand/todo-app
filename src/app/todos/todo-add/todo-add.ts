@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AppState } from '../store/todo.state';
 import { Store } from '@ngrx/store';
-import { crear } from '../store/todo.actions';
+import { crear } from '../store/todo/todo.actions';
 import { Todo } from '../models/todo.model';
+import { AppState } from '../store/app.state';
 
 @Component({
   selector: 'app-todo-add',

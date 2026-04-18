@@ -3,14 +3,16 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideStore } from '@ngrx/store';
-import { todoReducer } from './todos/store/todo.reducer';
+import { todoReducer } from './todos/store/todo/todo.reducer';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { AppState } from './todos/store/app.state';
+import { filterReducer } from './todos/store/filter/filter.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideStore({ todos: todoReducer }),
+    provideStore<AppState>({ todos: todoReducer, filter:filterReducer }),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
   ],
 };

@@ -10,12 +10,14 @@
         <a (click)="setFilter('todos')" [class.selected]="filter() === 'todos'">Todas</a>
       </li>
       <li>
-        <a (click)="setFilter('pendientes')" [class.selected]="filter() == 'pendientes'">Activas</a>
+        <a (click)="setFilter('pendientes')" [class.selected]="filter() === 'pendientes'">Activas</a>
       </li>
       <li>
-        <a (click)="setFilter('completados')" [class.selected]="filter() == 'completados'">Completados</a>
+        <a (click)="setFilter('completados')" [class.selected]="filter() === 'completados'">Completados</a>
       </li>
     </ul>
     <!-- Hidden if no completed items are left ↓ -->
-    <button class="clear-completed">Limpiar completados</button>
+     @if(hayCompletados()){
+      <button (click)="limpiarCompletados()" class="clear-completed">Limpiar completados</button>
+     }
   </footer>

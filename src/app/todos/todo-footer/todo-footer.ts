@@ -5,6 +5,8 @@ import { filterChanged } from '../store/filter/filter.actions';
 import { Store } from '@ngrx/store';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { eliminarCompletados } from '../store/todo/todo.actions';
+import { selectHayCompletados, selectPendientes, selectTodosState } from '../store/todo/todo.selectors';
+import { selectFilterState } from '../store/filter/filter.selectors';
 
 @Component({
   selector: 'app-todo-footer',
@@ -16,12 +18,14 @@ import { eliminarCompletados } from '../store/todo/todo.actions';
 export class TodoFooter {
 
   private store:Store<AppState> = inject(Store);
-  private todos = toSignal(this.store.select(state=>state.todos), {requireSync:true});
 
-  public filter:Signal<Filter> = toSignal(this.store.select(state=>state.filter), {requireSync:true});
-  public pendientes = computed(()=>this.todos().filter(t=>!t.completado).length);
+  public filter:Signal<Filter> = toSignal(this.store.select(selectFilterState), {requireSync:true});
 
-  public hayCompletados:Signal<boolean> = computed(()=>this.todos().some(t=>t.completado));
+  // public pendientes = computed(()=>this.todos().filter(t=>!t.completado).length);
+  public pendientes = toSignal(this.store.select(selectPendientes), {requireSync:true})
+
+  // public hayCompletados:Signal<boolean> = computed(()=>this.todos().some(t=>t.completado));
+  public hayCompletados:Signal<boolean> = toSignal(this.store.select(selectHayCompletados), {requireSync:true});
 
 
 
